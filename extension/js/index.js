@@ -11760,8 +11760,9 @@ async function exportStyle() {
 			await makeWavForBassPad(zipPath + 'BMIN_B.wav', 11, 'min', styleTable[v], zipFile);	
 		}
 		
-		const kstName = "USER_STYLE/Ballad/" + chordName + ".KST";
-		zipFile.file(kstName, buildKstFile(drumName, chordName, chordVariations, bassName, bassVariations, tempo)); 	
+		const kstName = "USER_STYLE/Ballad/" + chordName.replaceAll("-", " ") + ".KST";
+		const kstData = await buildKstFile(drumName, chordName, chordVariations, bassName, bassVariations, tempo);
+		zipFile.file(kstName, kstData); 	
 
 		const zipFileName = chordName +  "_" + tempo + ".zip";				
 		saveZipFile(zipFileName, zipFile);				
@@ -12531,22 +12532,27 @@ async function buildKstFile(drumName, chordName, chordVariations, bassName, bass
 	const kshpChunk = await response.bytes();
 	console.debug("Fetched raw file bytes directly:", kshpChunk.length);
 	
-	replaceNullTerminatedString(kshpChunk, 0x4942, drumName + "_" + kstTempo);
+	// Tempo
+	
+	const microsecondsPerBeat = Math.ceil(60000000 / kstTempo);
+	kshpChunk[0x22] = (microsecondsPerBeat >> 16) & 0xFF;
+	kshpChunk[0x23] = (microsecondsPerBeat >> 8) & 0xFF;
+	kshpChunk[0x24] =  microsecondsPerBeat & 0xFF;	
+	
+	// Audio loop names
+	
+	replaceNullTerminatedString(kshpChunk, 0x4D2C, drumName + "_" + kstTempo);
 
-	replaceNullTerminatedString(kshpChunk, 0x530B, bassName + "-" + bassVarTable[0] + "_" + kstTempo);
-	replaceNullTerminatedString(kshpChunk, 0x535B, bassName + "-" + bassVarTable[1] + "_" + kstTempo);
-	replaceNullTerminatedString(kshpChunk, 0x53AB, bassName + "-" + bassVarTable[2] + "_" + kstTempo);
-	replaceNullTerminatedString(kshpChunk, 0x53FB, bassName + "-" + bassVarTable[3] + "_" + kstTempo);
+	replaceNullTerminatedString(kshpChunk, 0x56F5, bassName + "-" + bassVarTable[0] + "_" + kstTempo);
+	replaceNullTerminatedString(kshpChunk, 0x5745, bassName + "-" + bassVarTable[1] + "_" + kstTempo);
+	replaceNullTerminatedString(kshpChunk, 0x5795, bassName + "-" + bassVarTable[2] + "_" + kstTempo);
+	replaceNullTerminatedString(kshpChunk, 0x57E5, bassName + "-" + bassVarTable[3] + "_" + kstTempo);
 	
-	replaceNullTerminatedString(kshpChunk, 0x54EB, chordName + "-" + chordVarTable[0] + "_" + kstTempo);	
-	replaceNullTerminatedString(kshpChunk, 0x553B, chordName + "-" + chordVarTable[1] + "_" + kstTempo);	
-	replaceNullTerminatedString(kshpChunk, 0x558B, chordName + "-" + chordVarTable[2] + "_" + kstTempo);	
-	replaceNullTerminatedString(kshpChunk, 0x55DB, chordName + "-" + chordVarTable[3] + "_" + kstTempo);	
+	replaceNullTerminatedString(kshpChunk, 0x58D5, chordName + "-" + chordVarTable[0] + "_" + kstTempo);	
+	replaceNullTerminatedString(kshpChunk, 0x5925, chordName + "-" + chordVarTable[1] + "_" + kstTempo);	
+	replaceNullTerminatedString(kshpChunk, 0x5975, chordName + "-" + chordVarTable[2] + "_" + kstTempo);	
+	replaceNullTerminatedString(kshpChunk, 0x59C5, chordName + "-" + chordVarTable[3] + "_" + kstTempo);	
 	return kshpChunk;
-	
-    // Combine all chunks into final binary layout buffer array
-    //const finalKstBinary = new Uint8Array([...mthdChunk, ...mtrkHeader, ...trackData, ...kshpChunk]);
-    //return finalKstBinary;
 }
 
 function replaceNullTerminatedString(targetArray, startIndex, newString) {
@@ -12557,109 +12563,13 @@ function replaceNullTerminatedString(targetArray, startIndex, newString) {
 	 * @param {number} startIndex - The exact byte index where the string begins.
 	 * @param {string} newString - The new text string to inject.
 	 */	
-    // 1. Convert the string into standard raw UTF-8 bytes
+    // Convert the string into standard raw UTF-8 bytes
     const encoder = new TextEncoder();
     const stringBytes = encoder.encode(newString);
     
-    // 2. Inject the string bytes directly into the array at the target address
+    // Inject the string bytes directly into the array at the target address
     targetArray.set(stringBytes, startIndex);
     
-    // 3. Append the mandatory null terminator (0x00) immediately after the text
+    // Append the mandatory null terminator (0x00) immediately after the text
     targetArray[startIndex + stringBytes.length] = 0;
-}
-
-
-function old_buildKstFile(drumName, chordName, chordVariations, bassName, bassVariations, kstTempo) {
-	const encoder = new TextEncoder();
-	const trackData = [];
-	const styleTable = ["arra", "arrb", "arrc", "arrd"];	
-
-	// Helper to generate text-meta instructions at current timeline boundary
-	function writeTextMeta(textStr) {
-		const textBytes = encoder.encode(textStr);
-		trackData.push(0x00, 0xFF, 0x01, textBytes.length, ...textBytes);
-	}
-
-	// Helper to inject structural layout transition block tags
-	function writeMarkerMeta(markerStr) {
-		const markerBytes = encoder.encode(markerStr);
-		trackData.push(0x00, 0xFF, 0x06, markerBytes.length, ...markerBytes);
-	}
-
-	// Helper to calculate Variable Length Quantities (VLQ) for timeline positioning
-	function getVlqBytes(ticks) {
-		if (ticks === 0) return [0x00];
-		let buffer = [];
-		while (ticks > 0) {
-			let byte = ticks & 0x7F;
-			ticks >>= 7;
-			if (buffer.length > 0) byte |= 0x80;
-			buffer.unshift(byte);
-		}
-		return buffer;
-	}
-
-	// --- SECTION 1: GLOBAL ARCHITECTURE INITIALIZATION ---
-	writeMarkerMeta("Audya Style 1.0"); // Universal styling compatibility header
-	trackData.push(0x00, 0xFF, 0x58, 0x04, 0x04, 0x02, 0x18, 0x08); // 4/4 Signature Mapping
-
-	// Set Style Clock Reference Tempo
-	const microsecondsPerBeat = Math.ceil(60000000 / kstTempo);
-	trackData.push(
-		0x00, 0xFF, 0x51, 0x03,
-		(microsecondsPerBeat >> 16) & 0xFF,
-		(microsecondsPerBeat >> 8) & 0xFF,
-		microsecondsPerBeat & 0xFF
-	);
-
-	// --- SECTION 2: EMBED TEXT ROUTING PATHWAYS (DELTA TIME 0) ---
-	// Directs the system to bypass LSB constraints and pull folder strings directly
-	//writeTextMeta("LDRUM:DREAM_BALLAD_DRUMS_85");
-
-	// --- SECTION 3: VARIATION TIMELINE BLOCKS & REAL CHORD MORPHS ---
-	const ticksPerMeasure = 1920; // 480 PPQ * 4 beats
-	const fourMeasuresDelta = getVlqBytes(ticksPerMeasure * 4);
-
-	// --- ARRANGER A WINDOW ---
-	trackData.push(0x00, 0xFF, 0x06, 0x08, ...encoder.encode("ARRA_MAJ"));
-	trackData.push(...fourMeasuresDelta, 0xFF, 0x06, 0x01, 0x20); // Pad sequence boundary safely
-
-	// --- ARRANGER B WINDOW ---
-	trackData.push(0x00, 0xFF, 0x06, 0x08, ...encoder.encode("ARRB_MAJ"));
-	trackData.push(...fourMeasuresDelta, 0xFF, 0x06, 0x01, 0x20);
-
-	// --- ARRANGER C WINDOW ---
-	trackData.push(0x00, 0xFF, 0x06, 0x08, ...encoder.encode("ARRC_MAJ"));
-	trackData.push(...fourMeasuresDelta, 0xFF, 0x06, 0x01, 0x20);
-
-	// --- ARRANGER D WINDOW ---
-	trackData.push(0x00, 0xFF, 0x06, 0x08, ...encoder.encode("ARRD_MAJ"));
-	trackData.push(...fourMeasuresDelta, 0xFF, 0x06, 0x01, 0x20);
-
-	// --- SECTION 4: SAFE TRACK CLOSURE TERMINATION ---
-	trackData.push(0x00, 0xFF, 0x2F, 0x00);
-
-	// --- SECTION 5: LOWER-LEVEL STANDARD MIDI WRAPPER ---
-	const headerChunk = [
-		0x4D, 0x54, 0x68, 0x64, // 'MThd' signature
-		0x00, 0x00, 0x00, 0x06, // Header length constant
-		0x00, 0x00,             // SMF Format Type 0
-		0x00, 0x01,             // Single Track setup
-		0x01, 0xE0              // 480 PPQ metric timing reference resolution
-	];
-
-	const trackSize = trackData.length;
-	const trackHeader = [
-		0x4D, 0x54, 0x72, 0x6B, // 'MTrk' signature
-		(trackSize >> 24) & 0xFF,
-		(trackSize >> 16) & 0xFF,
-		(trackSize >> 8) & 0xFF,
-		trackSize & 0xFF
-	];
-
-	// Combine arrays out of heap execution array allocation blocks
-	const totalByteArray = new Uint8Array([...headerChunk, ...trackHeader, ...trackData]);
-
-	// Execute browser automated binary download process
-	return new Blob([totalByteArray], { type: "application/octet-stream" });
 }
