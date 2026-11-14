@@ -10,16 +10,16 @@ If you are using a Bluetooth guitar controller like LiberLive C1, you must first
 # Install
 Orinayo can be setup and accessed as follows:
 
-- Type https://jus-be.github.io/orinayo/index.html into a Chrome or Edge browser to use it directly from a web page.
+- Type https://jamin-software-foundation.github.io/orinayo/index.html into a Chrome or Edge browser to use it directly from a web page.
 - Install it as a progressive web app from the web page. Click on the "install" or "Add to home page" browser links/buttons.
 - Install it as a browser extension for Google Chrome and Microsoft Edge from https://chromewebstore.google.com/detail/orinayo/mhnemaeacdgnkmoibfeodelijegakklp
 - On Windows 10+ desktops, download orinayo.exe and run it directly from a desktop. It loads the above web page using webview2. See https://github.com/jchv/go-webview2. If you are using Windows 10+, the WebView2 runtime should already be installed. If you don't have it installed, you can download and install a copy from Microsoft's website - https://developer.microsoft.com/en-us/microsoft-edge/webview2/
 
 # Desktop View
-<img src=https://jus-be.github.io/orinayo/assets/screenshots/orinayo_desktop.svg />
+<img src=https://jamin-software-foundation.github.io/orinayo/assets/screenshots/orinayo_desktop.svg />
 
 # Mobile view
-<img src=https://jus-be.github.io/orinayo/assets/screenshots/orinayo_mobile.svg />
+<img src=https://jamin-software-foundation.github.io/orinayo/assets/screenshots/orinayo_mobile.svg />
 
 # How To Use
 To use the application, you select a number of features you need, click on an action and watch the dashboard display. For example, select web audio as your arranger type, select a web audio chord loop, click on play and watch the chords being displayed as you press the buttons of your guitar controller.
@@ -37,13 +37,13 @@ The application views are roughly divided into three sections.
 Clicking on this toggle between mobile view and desktop views as shown above. Mobile view gives you simple straightforward access to live playing of audio loop styles with a guitar controller or a numeric keypad. Desktop view gives you access to evrything else.
 
 ## 2 - Guitar Strum
-<img align=left src=https://jus-be.github.io/orinayo/assets/screenshots/feature2.png />
+<img align=left src=https://jamin-software-foundation.github.io/orinayo/assets/screenshots/feature2.png />
 
 Select what type of guitar to play. There is a selection of strumable acoustic and electric guitars. How the guitar plays arpeggios or strums is determined by the guitar controls. See feature #25 below for details.
 <br clear="left"/>
 
 ## 3 - Arranger Type
-<img align=left src=https://jus-be.github.io/orinayo/assets/screenshots/feature3.png />
+<img align=left src=https://jamin-software-foundation.github.io/orinayo/assets/screenshots/feature3.png />
 
 Select what type of music arranger will generate the accompanying live drums, bass and rhythm sounds from the chords being played by the controller device. 
 
@@ -75,7 +75,7 @@ The accompaniment music will be generated from MIDI messages passed live to an a
 - Aeros Loop Studio
 
 ## 4 - Arranger Group
-<img align=left src=https://jus-be.github.io/orinayo/assets/screenshots/feature4.png />
+<img align=left src=https://jamin-software-foundation.github.io/orinayo/assets/screenshots/feature4.png />
 
 Use this dropdown box list to select what group of style files you want to select from.
 <br clear="left"/>
@@ -87,7 +87,7 @@ To load a new style file use the **Load** button. See feature #27 for more detai
 <br clear="left"/>
 
 ## 6 - Input Controller
-<img align=left src=https://jus-be.github.io/orinayo/assets/screenshots/feature6.png />
+<img align=left src=https://jamin-software-foundation.github.io/orinayo/assets/screenshots/feature6.png />
 
 Select what device will be controller of the chords and style variations that will orchestrate the live music generation of OrinAyo. 
 
@@ -98,7 +98,7 @@ Select **Keyboard** for remote numpad or MIDI keyboard.
 
 ### Gamepad Guitar Controllers
 
-<img src=https://jus-be.github.io/orinayo/assets/screenshots/guitar_hero.png>
+<img src=https://jamin-software-foundation.github.io/orinayo/assets/screenshots/guitar_hero.png>
 
 #### Chords
 The five coloured fret buttons generate CHORD midi notes which are send on MIDI channel 4 when the strum bar goes up or down.  Twenty chord shapes are supported. There are six basic popular chords (I, IIm, IIIm, IV, V & VIm) playable with a single or two fingers and fourteen other less used chords requiring two, three or even four fingers. The chord mapping in Nashville number format is fixed for now. It will become configurable in a future version.
@@ -181,7 +181,7 @@ You can select different drum beats and guitar styles for both paddles and Orin 
 You can also use both the audio from LiberLive C1 and Orin Ayo together in harmony
 
 #### Chords
-<img width="250px" align=left src=https://jus-be.github.io/orinayo/assets/screenshots/feature6-1.jpeg />
+<img width="250px" align=left src=https://jamin-software-foundation.github.io/orinayo/assets/screenshots/feature6-1.jpeg />
 If you select the LiberLive C1 guitar, it uses a modified 7 basic chord keys mapping (7b, 6m, 5, 1, 4, 2m, 3m) different from the standard (1, 2m, 3m, 4, 5, 6m, 7m) by LiberLive and much closer to the 5 buttons of a Gamepad  guitar controller. There is also support for additional advanced 14 chord key mappings.
 
 As shown here, the LiberL:ive C1 mobile application may not show them correctly. OrinAyo supports the chromatic scale (12 steps) and converts to and from the diatonic scale (7 steps) used by LiberLive C1 capo. See feature #23 for more details.
@@ -210,13 +210,13 @@ The Sonicake NeoUke does not have any support for stop, start or style variation
 With Artiphon Instrument 1 and Chorda, only the first five pads are used like a Guitar Hero controller. The strum bridge pads are used to provide control (strum, start/stop, fill, next/previous section).
 
 ## 7 - Sound Font File
-<img align=left src=https://jus-be.github.io/orinayo/assets/screenshots/feature7.png />
+<img align=left src=https://jamin-software-foundation.github.io/orinayo/assets/screenshots/feature7.png />
 
 Select a loaded sound font file from the list. If your list is empty or you need a new sound font file, use the *Load* action button to load a sound font file (sf2) from your computer. See #27 for more details.
 <br clear="left"/>
 
 ## 8 - MIDI In
-<img align=left src=https://jus-be.github.io/orinayo/assets/screenshots/feature8.png />
+<img align=left src=https://jamin-software-foundation.github.io/orinayo/assets/screenshots/feature8.png />
 
 Select an input MIDI device to use with OrinAyo. Only one input device can use at any given time. This excludes the Stream Deck (USB device) that can be used with a MIDI input device. It however includes a MIDI keyboard controller. OrinAyo has only been tested with the Behringer X Touch Mini and the Carry-On Folding Controller 49.
 
@@ -255,7 +255,7 @@ Value    | Action
 16  | Next style variation
 
 ## 9 - MIDI Out
-<img align=left src=https://jus-be.github.io/orinayo/assets/screenshots/feature8.png />
+<img align=left src=https://jamin-software-foundation.github.io/orinayo/assets/screenshots/feature8.png />
 
 Select a device from this list only if you plan to control an external arranger or looper device by OrinAyo. See [*External Hardware*](#external-hardware) above for more details.
 
@@ -263,20 +263,20 @@ You will need to pre-configure the device and enable it to receive MIDI chord no
 <br clear="left"/>
 
 ## 10 - MIDI Synth
-<img align=left src=https://jus-be.github.io/orinayo/assets/screenshots/feature8.png />
+<img align=left src=https://jamin-software-foundation.github.io/orinayo/assets/screenshots/feature8.png />
 
 If you want to use an external MIDI device to play the keyboard pads voice instead of the internal WebAudio sampler voice , then select it from here. The keyboard pads voice is a synth type voice played with the current active chord.  By default it is the GM voice 90 called *warm pads*. For more details. see feature #24 below.
 <br clear="left"/>
 
 ## 11 - RealGuitar Out
-<img align=left src=https://jus-be.github.io/orinayo/assets/screenshots/feature8.png />
+<img align=left src=https://jamin-software-foundation.github.io/orinayo/assets/screenshots/feature8.png />
 
 If you want to use any of the soft guitar products from MusicLabs like RealGuitar, RealLPC, RealStrat, etc instead of the internal WebAudio guitar in OrinAyo, then you would need a virtual MIDI device like loopMIDI configured for sending the MIDI messages. Select a device from this pulldown list.
 
 <br clear="left"/>
 
 ## 12 - RealGuitar Strum
-<img align=left src=https://jus-be.github.io/orinayo/assets/screenshots/feature12.png />
+<img align=left src=https://jamin-software-foundation.github.io/orinayo/assets/screenshots/feature12.png />
 
 If you want to play a MIDI based guitar strum loop pattern with the internal guitar or with an external guitar like RealGuitar or RealLPC, then use this to select on the patterns provided. 
 
@@ -287,7 +287,7 @@ Toggle start action button to start and stop the strum pattern loop. The strum w
 <br clear="left"/>
 
 ## 13 - Audio Device In
-<img align=left src=https://jus-be.github.io/orinayo/assets/screenshots/feature13.png />
+<img align=left src=https://jamin-software-foundation.github.io/orinayo/assets/screenshots/feature13.png />
 
 Use this feature to mix the output of an external real instrument with Orin Ayo. The drop-down list will show all the input audio devices on your PC that are accessible to the web browser.
 Select the device you want and Orin Ayo will play the audio from this device instead of the default internal guitar sound.
@@ -299,14 +299,14 @@ It can be used in the following situations:
 
 
 ## 14 - Audio Device Out
-<img align=left src=https://jus-be.github.io/orinayo/assets/screenshots/feature14.png />
+<img align=left src=https://jamin-software-foundation.github.io/orinayo/assets/screenshots/feature14.png />
 
 By default, all sounds coming out of Orin Ayo are sent by the web browser to the current selected output device by the underlying O/S. To use a different device, use this feature to select a device from the drop-down list
 This feature is very useful if you want to stream or sent the live music directly to an external application like a DAW using a virtual audio device like "Virtual Cable".
 <br clear="left"/>
 
 ## 15 - Audio Chord
-<img align=left src=https://jus-be.github.io/orinayo/assets/screenshots/feature15.png />
+<img align=left src=https://jamin-software-foundation.github.io/orinayo/assets/screenshots/feature15.png />
 
 If you select **Web Audio Files** as your  [*Arranger Type*](#3---arranger-type), then you have to select an audio loop here that Orin Ayo will use together with the bass and drums to give the music a style a groove. It could be a rhythmic guitar riff or  a keyboard chordal harmony.
 
@@ -329,7 +329,7 @@ Please note that mixing different tempos can produce undesirable results as Orin
 The selected loop choice will be saved and recalled when the page is re-opened.
 
 ## 18 - Chord Tracker
-<img align=left src=https://jus-be.github.io/orinayo/assets/screenshots/feature8.png />
+<img align=left src=https://jamin-software-foundation.github.io/orinayo/assets/screenshots/feature8.png />
 
 Select an input MIDI device to use with the Orin Ayo ChordTracker feature.  This feature is implemented for the Yamaha Sonogenic SHS-500 Keytar and compatible devices.  Orin Ayo well send the chords being played as Yamaha midi SYSEX messages to the selected device. The device is then able to ensure that only notes in the current key and in harmony with the current chord will be played by the device.
 <br clear="left"/>
@@ -347,7 +347,7 @@ Use this drop-down list to add optional pad sounds to an export.
 Select **None** to export only the main backing parts. Select **Worship Pads** to include the built-in worship pad set as extra exported pad tracks for compatible exports such as WAV Trigger Pro.
 
 ## 19 - Song Player
-<img align=left src=https://jus-be.github.io/orinayo/assets/screenshots/feature19.png />
+<img align=left src=https://jamin-software-foundation.github.io/orinayo/assets/screenshots/feature19.png />
 
 This feature enables OrinAyo to play song midi files that contain chord progressions that are compatible with Yamaha keyboards like the PSR-SX600 with a different style each time. The song lyrics and chord symbols can be viewed live just like karoke with the **Lyrics** action button.
 The user can uses the song like backing tracks and sing or play along live with the song.
@@ -359,7 +359,7 @@ Select one of the internal midi files in the list or use the **Load** action but
 This part of the application is the application dashboard showing the current status or values associated with the live music being created by Orin Ayo.
 
 ## 20 - Main Display
-<img src=https://jus-be.github.io/orinayo/assets/screenshots/dashboard20.png />
+<img src=https://jamin-software-foundation.github.io/orinayo/assets/screenshots/dashboard20.png />
 
 - Displays the current song key and the current chord being played in that key.
 - The arranger style currently selected. Orin Ayo supports an intro,  four main ( labelled A-D) and an end variation for each music style.
@@ -368,12 +368,12 @@ This part of the application is the application dashboard showing the current st
 - If OrinAyo is using recalled configuration settings, the slot number for the saved configuration  settings is shown here.
 
 ## 21,22 - Guitar Buttons Display
-<img src=https://jus-be.github.io/orinayo/assets/screenshots/dashboard21.png />
+<img src=https://jamin-software-foundation.github.io/orinayo/assets/screenshots/dashboard21.png />
 
 Displays which Guitar Controller buttons currently pressed and consequently what chord will be be display on the main display.
 
 ## 23 - External Guitar Status (LiberLive C1 or Sonicake NeoUke)
-<img src=https://jus-be.github.io/orinayo/assets/screenshots/dashboard23.png />
+<img src=https://jamin-software-foundation.github.io/orinayo/assets/screenshots/dashboard23.png />
 
 If you have an external digital guitar that supports Bluetooth like the LiberLive C1 or Sonicake NeoUke, this is where the connection status of the device is shown.
 With the LiberLive C1, the following additional features are available:
@@ -383,7 +383,7 @@ With the LiberLive C1, the following additional features are available:
 - Select what key signature (flat or sharp) to be used with the current key. This used to make LiberLive support 12 song keys like Orin Ayo by applying sharps and flats to the chord key mappings.
 
 ## 24 - Instruments Control (Midi and Audio)
-<img src=https://jus-be.github.io/orinayo/assets/screenshots/dashboard24.png />
+<img src=https://jamin-software-foundation.github.io/orinayo/assets/screenshots/dashboard24.png />
 
 Apart from the main guitar instrument (see [*Guitar Control*](#25---guitar-control) below), all other musical instrument are controlled from this part of the user interface.
 The first two instruments represent the sampled keyboard instruments played by any connected MIDI keyboard controller. The last three instruments represent the drums, bass and chord loop players and everything else is MIDI channels 3-16.
@@ -396,18 +396,18 @@ For each instrument track, the following controls are available:
 - Map of notes being played (MIDI only)
 
 ## 25 - Guitar Control
-<img src=https://jus-be.github.io/orinayo/assets/screenshots/dashboard25.png />
+<img src=https://jamin-software-foundation.github.io/orinayo/assets/screenshots/dashboard25.png />
 
 This is where the internal guitar is controlled. It includes controls for:
 
 ### The sampled sound to be used. 
-<img align=left src=https://jus-be.github.io/orinayo/assets/screenshots/dashboard25-1.png />
+<img align=left src=https://jamin-software-foundation.github.io/orinayo/assets/screenshots/dashboard25-1.png />
 
 Select one of the sampled guitar instruments to play as. They range from acoustic to electric guitars. The sound is clean without effects applied. To apply effect use the pdedalboard explained below.
 <br clear="left"/>
 
 ### Strum Type 1,2 & 3
-<img align=left src=https://jus-be.github.io/orinayo/assets/screenshots/dashboard25-2.png />
+<img align=left src=https://jamin-software-foundation.github.io/orinayo/assets/screenshots/dashboard25-2.png />
 
 Orin Ayo supports three types of guitar strumming:
 - STRUM. 
@@ -426,7 +426,7 @@ With Picking function Strum bar works differently, according to its name. Strum 
 <br clear="left"/>
 
 ### Strum Voicing
-<img align=left src=https://jus-be.github.io/orinayo/assets/screenshots/dashboard25-3.png />
+<img align=left src=https://jamin-software-foundation.github.io/orinayo/assets/screenshots/dashboard25-3.png />
 
 Select what type of voicing should be used to play sampled guitar sound. Three ranges are supported
 - Low voicing is MIDI note C2 and below
@@ -436,13 +436,13 @@ Select what type of voicing should be used to play sampled guitar sound. Three r
 <br clear="left"/>
 
 ### Impulse Response File
-<img align=left src=https://jus-be.github.io/orinayo/assets/screenshots/dashboard25-4.png />
+<img align=left src=https://jamin-software-foundation.github.io/orinayo/assets/screenshots/dashboard25-4.png />
 An impulse response, in terms of its application to guitar, is a sonic snapshot measuring the exact sound of a complete amplifier setup. That includes the speaker cabinet, microphone, microphone placement, room, and peripheral equipment.
 Select any of the IR wav files provided to use.
 <br clear="left"/>
 
 ## 26 Style Control
-<img src=https://jus-be.github.io/orinayo/assets/screenshots/dashboard26.png />
+<img src=https://jamin-software-foundation.github.io/orinayo/assets/screenshots/dashboard26.png />
 
 These controls are used to control style playback. They include:
 
@@ -456,7 +456,7 @@ These controls are used to control style playback. They include:
 - Volume is the control for the internal guitar volume.
 
 # Action Buttons
-<img src=https://jus-be.github.io/orinayo/assets/screenshots/action-buttons27.png />
+<img src=https://jamin-software-foundation.github.io/orinayo/assets/screenshots/action-buttons27.png />
 
 ## 27 Application Actions
 These are all the buttons to making Orin Ayo perform a specific action depending on what features have been set and what controls are enabled or disabled. They include
@@ -553,31 +553,31 @@ This action button is used to pair/unpair a Stream Deck device.
 Please note that this button has no effect when the Orin Ayo is application is started from a browser extension. Use the Settings action button below to open it as a web page. Click on About|Orin Ayo to do so and then try again.
 
 ### Pedalboard
-<img src=https://jus-be.github.io/orinayo/assets/screenshots/orinayo_pedalboard.png />
+<img src=https://jamin-software-foundation.github.io/orinayo/assets/screenshots/orinayo_pedalboard.png />
 
 Orin Ayo has a built-in pedal-board with various guitar effects that can be used with the internal guitar or an external guitar plugged into PC.
 This action button toggles between showing the features/instruments view and the pedalboard view.
 
 ### Chord-Pro
-<img src=https://jus-be.github.io/orinayo/assets/screenshots/orinayo_chordpro.png />
+<img src=https://jamin-software-foundation.github.io/orinayo/assets/screenshots/orinayo_chordpro.png />
 
 This action button toggles between showing the features/instruments view and the chord pro editor view.
 
 ### Lyrics
-<img src=https://jus-be.github.io/orinayo/assets/screenshots/orinayo_lyrics.png />
+<img src=https://jamin-software-foundation.github.io/orinayo/assets/screenshots/orinayo_lyrics.png />
 
 Orin Ayo has a lyrics display that is used to show the lyrics and the chord progression of a song file.
 This action button toggles between showing the features/instruments view and the displayed lyrics.
 
 ### Save
-<img src=https://jus-be.github.io/orinayo/assets/screenshots/action-button27-save.png />
+<img src=https://jamin-software-foundation.github.io/orinayo/assets/screenshots/action-button27-save.png />
 
 Orin Ayo can save most of the selected features and dashboard settings in a registration slot.  Up to 128 slots can be used.
 These saved settings can recalled from a slot from the input controller device, external midi controller or a Stream Deck.
 This action button is used to save the current settings to a specific slot number.
 
 ### Record
-<img src=https://jus-be.github.io/orinayo/assets/screenshots/action-button27-record.png />
+<img src=https://jamin-software-foundation.github.io/orinayo/assets/screenshots/action-button27-record.png />
 
 Orin Ayo can record the current live style performance as an audio file (OGG). It can also record the playback of a song with the lyrics and chord progression as a video file (MP4)
 This action button is used to prompt for a file name for the audio or video file that will be created when the music is started.
@@ -593,7 +593,7 @@ If **Export Pads** is enabled, the export also includes the selected pad sounds 
 Use this action button to refresh the screen or reset the application. It should also be used after external files are loaded with the load button.
 
 ### Settings
-<img src=https://jus-be.github.io/orinayo/assets/screenshots/action-button27-settings.png />
+<img src=https://jamin-software-foundation.github.io/orinayo/assets/screenshots/action-button27-settings.png />
 
 The behaviour of Orin Ayo can be modified from the settings dialog screen. Use this button to open the screen.
 
@@ -610,7 +610,7 @@ The following devices are supported
 - Wireless Numeric Pads
 
 ## Behringer X-TOUCH MINI Midi Controller
-<img src=https://jus-be.github.io/orinayo/assets/screenshots/x-touch-mini-guide.png />
+<img src=https://jamin-software-foundation.github.io/orinayo/assets/screenshots/x-touch-mini-guide.png />
 
 When Orin Ayo is idle and no style playing, the 16 buttons can be used to start/stop or recall application settings saved into slots (1-15).
 
@@ -619,12 +619,12 @@ While a style is playing, the buttons can be used to control the playing style b
 The encoders can be pressed to mute musical instruments or rotated to change thier volumes.
 
 ## M-VAVE Chocolate Wireless MIDI Controller
-<img src=https://jus-be.github.io/orinayo/assets/screenshots/mvave-footswitch.png />
+<img src=https://jamin-software-foundation.github.io/orinayo/assets/screenshots/mvave-footswitch.png />
 
 The wireleass M-VAVE foot-switch can be used by Orin Ayo to mute and umnute musical instruments while a style is playing.
 
 ## Elegato StreamDeck USB Controller
-<img src=https://jus-be.github.io/orinayo/assets/screenshots/stream-deck-guide.png />
+<img src=https://jamin-software-foundation.github.io/orinayo/assets/screenshots/stream-deck-guide.png />
 
 When Orin Ayo is idle and no style playing, the 8 buttons can be used to start/stop or recall application settings saved into slots (1-32). Use the encoders to change page numbers (1 -4).
 
@@ -633,7 +633,7 @@ While a style is playing, the buttons can be used to control the playing style b
 The encoders can be pressed to mute musical instruments or rotated to change thier volumes.
 
 ## Wireless Numeric Pads
-<img src=https://jus-be.github.io/orinayo/assets/screenshots/numpad-guide.png />
+<img src=https://jamin-software-foundation.github.io/orinayo/assets/screenshots/numpad-guide.png />
 
 Orin ayo can be played live with a USB or Bluetooth numeric keypad. Any compatible wireless numeric keypad should work. 
 All basic chords are accessible with single key presses, while the advanced chords require two key key presses.
