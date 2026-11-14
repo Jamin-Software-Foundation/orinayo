@@ -349,7 +349,7 @@ window.addEventListener('resize', 	resizeHandler);
 async function messageHandler(evt) {
 	if (exporting) return;
 	
-	if (evt.data.indexOf("postis") == -1 && !evt.data.startsWith("SetImmediate")) {
+	if (evt.data.indexOf("postis") == -1 && !evt.data.startsWith("setImmediate")) {
 		console.debug("messageHandler", evt.data);
 		
 		document.querySelector("#chord_pro").click();	
@@ -359,6 +359,9 @@ async function messageHandler(evt) {
 }
 
 async function playChordPro(body) {
+	const enable_xmpp = localStorage.getItem("collaboration_server.enable_xmpp");	
+	if (!enable_xmpp) return;
+	
 	console.debug("playChordPro", body);	
 
 	playButton.innerText = "Wait..";
@@ -12520,11 +12523,11 @@ async function buildKstFile(drumName, chordName, chordVariations, bassName, bass
     let bassVarTable = ['ARRA', 'ARRB', 'ARRC', 'ARRD'];
     let chordVarTable = ['ARRA', 'ARRB', 'ARRC', 'ARRD'];
 	
-	if (bassVariations == 3) bassVarTable = ['ARRA', 'ARRB', 'ARRC', 'ARRC'];
+	if (bassVariations == 3) bassVarTable = ['ARRA', 'ARRB', 'ARRC', 'ARRB'];
 	if (bassVariations == 2) bassVarTable = ['ARRA', 'ARRB', 'ARRA', 'ARRB'];
 	if (bassVariations == 1) bassVarTable = ['ARRA', 'ARRA', 'ARRA', 'ARRA'];
 		
-	if (chordVariations == 3) chordVarTable = ['ARRA', 'ARRB', 'ARRC', 'ARRC'];
+	if (chordVariations == 3) chordVarTable = ['ARRA', 'ARRB', 'ARRC', 'ARRB'];
 	if (chordVariations == 2) chordVarTable = ['ARRA', 'ARRB', 'ARRA', 'ARRB'];
 	if (chordVariations == 1) chordVarTable = ['ARRA', 'ARRA', 'ARRA', 'ARRA'];
 	
